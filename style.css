@@ -1,0 +1,1055 @@
+
+/* ==================================================
+   1. GOOGLE FONTS
+   ================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+
+/* ==================================================
+   2. ROOT VARIABLES
+   Website ke colors aur common values
+   ================================================== */
+
+:root {
+    --primary-color: #721D32;
+    --secondary-color: #A13B53;
+    --dark-color: #171717;
+    --light-color: #F8F7F4;
+    --white-color: #FFFFFF;
+    --gray-color: #777777;
+    --border-color: #E5E1DF;
+
+    --heading-font: 'Playfair Display', serif;
+    --body-font: 'DM Sans', sans-serif;
+
+    --transition: all 0.4s ease;
+}
+
+
+/* ==================================================
+   3. UNIVERSAL RESET
+   ================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: var(--body-font);
+    background: var(--light-color);
+    color: var(--dark-color);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+
+/* ==================================================
+   4. COMMON BUTTON STYLING
+   ================================================== */
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: var(--primary-color);
+    color: var(--white-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--primary-color);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(114, 29, 50, 0.15);
+}
+
+
+/* ==================================================
+   5. HEADER SECTION
+   ================================================== */
+
+.header {
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--light-color);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo */
+
+.logo a,
+.footer-logo a {
+    font-family: var(--heading-font);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+.logo span,
+.footer-logo span {
+    color: var(--primary-color);
+}
+
+/* Navigation */
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-list a {
+    font-size: 13px;
+    font-weight: 600;
+    position: relative;
+    transition: var(--transition);
+}
+
+/* Navigation underline animation */
+
+.nav-list a::after {
+    content: "";
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    transition: var(--transition);
+}
+
+.nav-list a:hover {
+    color: var(--primary-color);
+}
+
+.nav-list a:hover::after {
+    width: 100%;
+}
+
+
+/* ==================================================
+   6. HERO SECTION
+   ================================================== */
+
+.hero-section {
+    min-height: 90vh;
+    padding: 80px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+    overflow: hidden;
+}
+
+/* Hero Text Animation */
+
+.hero-content {
+    flex: 1;
+    animation: slideFromLeft 1.2s ease both;
+}
+
+.hero-subtitle {
+    color: var(--primary-color);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-family: var(--heading-font);
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero-title span {
+    color: var(--primary-color);
+    display: block;
+}
+
+.hero-description {
+    color: var(--gray-color);
+    max-width: 550px;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--primary-color);
+}
+
+.secondary-btn:hover {
+    background: var(--primary-color);
+    color: var(--white-color);
+}
+
+/* Hero Image Animation */
+
+.hero-image {
+    flex: 1;
+    max-width: 450px;
+    animation: slideFromRight 1.2s ease both;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 20px 20px 0 var(--primary-color);
+    transition: var(--transition);
+}
+
+.hero-image img:hover {
+    transform: translateY(-10px) rotate(1deg);
+}
+
+
+/* ==================================================
+   7. ABOUT SECTION
+   ================================================== */
+
+.about-section {
+    padding: 100px 10%;
+    background: var(--white-color);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-subtitle {
+    color: var(--primary-color);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-family: var(--heading-font);
+    font-size: clamp(32px, 4vw, 45px);
+    margin-bottom: 15px;
+}
+
+.section-heading h2 span {
+    color: var(--primary-color);
+}
+
+.section-heading > p:last-child {
+    color: var(--gray-color);
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 70px;
+}
+
+.about-image {  
+    flex: 1;
+     width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center center;
+    display: block;
+    border-radius: 0;
+    box-shadow: none;
+
+    transition: transform 0.5s ease;
+}
+
+.about-image img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.about-image img:hover {
+    transform: scale(1.03);
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-content h3 {
+    font-family: var(--heading-font);
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: var(--gray-color);
+    margin-bottom: 20px;
+}
+
+.about-content .btn {
+    margin-top: 10px;
+}
+
+
+/* ==================================================
+   8. SERVICES SECTION
+   ================================================== */
+
+.services-section {
+    padding: 100px 10%;
+    background: var(--light-color);
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: var(--white-color);
+    padding: 35px 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+/* Service card hover effect */
+
+.service-card:hover {
+    transform: translateY(-12px);
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.service-icon {
+    font-family: var(--heading-font);
+    font-size: 30px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    transition: var(--transition);
+}
+
+.service-card h3 {
+    font-family: var(--heading-font);
+    font-size: 20px;
+    margin-bottom: 12px;
+    transition: var(--transition);
+}
+
+.service-card p {
+    color: var(--gray-color);
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.service-card:hover h3,
+.service-card:hover p,
+.service-card:hover .service-icon {
+    color: var(--white-color);
+}
+
+
+/* ==================================================
+   9. PORTFOLIO SECTION
+   ================================================== */
+
+.portfolio-section {
+    padding: 100px 10%;
+    background: var(--white-color);
+}
+
+.portfolio-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+}
+
+.portfolio-card {
+    background: var(--light-color);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.portfolio-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10);
+}
+
+.portfolio-image {
+    overflow: hidden;
+    height: 350px;
+}
+
+.portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+/* Image zoom on hover */
+
+.portfolio-card:hover .portfolio-image img {
+    transform: scale(1.08);
+}
+
+.portfolio-info {
+    padding: 25px;
+}
+
+.portfolio-info h3 {
+    font-family: var(--heading-font);
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.portfolio-info p {
+    color: var(--gray-color);
+    font-size: 14px;
+}
+
+.portfolio-button {
+    text-align: center;
+    margin-top: 45px;
+}
+
+
+/* ==================================================
+   10. SKILLS SECTION
+   ================================================== */
+
+.skills-section {
+    padding: 100px 10%;
+    background: var(--dark-color);
+    color: var(--white-color);
+}
+
+.skills-section .section-heading h2 {
+    color: var(--white-color);
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    padding: 30px 15px;
+    text-align: center;
+    border: 1px solid #444;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.skill-card h3 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.skill-card:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-8px);
+}
+
+
+/* ==================================================
+   11. CREATIVE PROCESS SECTION
+   ================================================== */
+
+.process-section {
+    padding: 100px 10%;
+    background: var(--light-color);
+}
+
+.process-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.process-card {
+    background: var(--white-color);
+    padding: 30px 25px;
+    border-radius: 8px;
+    border-bottom: 3px solid transparent;
+    transition: var(--transition);
+}
+
+.process-card:hover {
+    border-bottom-color: var(--primary-color);
+    transform: translateY(-10px);
+}
+
+.process-number {
+    font-family: var(--heading-font);
+    font-size: 40px;
+    color: var(--primary-color);
+}
+
+.process-card h3 {
+    font-family: var(--heading-font);
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.process-card p {
+    color: var(--gray-color);
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   12. TESTIMONIALS SECTION
+   ================================================== */
+
+.testimonials-section {
+    padding: 100px 10%;
+    background: var(--white-color);
+}
+
+.testimonials-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.testimonial-card {
+    padding: 35px;
+    background: var(--light-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.testimonial-card p {
+    color: var(--gray-color);
+    margin-bottom: 20px;
+}
+
+.testimonial-card h3 {
+    font-family: var(--heading-font);
+    font-size: 20px;
+}
+
+.testimonial-card span {
+    color: var(--primary-color);
+    font-size: 13px;
+}
+
+
+/* ==================================================
+   13. CONTACT SECTION
+   ================================================== */
+
+.contact-section {
+    padding: 100px 10%;
+    background: var(--light-color);
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 60px;
+}
+
+.contact-info h3,
+.contact-form h3 {
+    font-family: var(--heading-font);
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    color: var(--gray-color);
+    margin-bottom: 25px;
+}
+
+.contact-item {
+    margin-bottom: 18px;
+}
+
+.contact-item a {
+    color: var(--primary-color);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.contact-item a:hover {
+    padding-left: 10px;
+    color: var(--secondary-color);
+}
+
+/* Contact Form */
+
+.contact-form {
+    background: var(--white-color);
+    padding: 35px;
+    border-radius: 8px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: var(--light-color);
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(114, 29, 50, 0.08);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+
+/* ==================================================
+   14. FOOTER SECTION
+   ================================================== */
+
+.footer {
+    background: var(--dark-color);
+    color: var(--white-color);
+    padding: 35px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-logo a {
+    color: var(--white-color);
+}
+
+.copyright {
+    color: #AAAAAA;
+    font-size: 13px;
+}
+
+.back-to-top {
+    color: var(--white-color);
+    transition: var(--transition);
+}
+
+.back-to-top:hover {
+    color: #D68A9C;
+}
+
+
+/* ==================================================
+   15. KEYFRAME ANIMATIONS
+   ================================================== */
+
+/* Content enters from left side */
+
+@keyframes slideFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Content enters from right side */
+
+@keyframes slideFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Content enters from bottom */
+
+@keyframes slideFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==================================================
+   16. SCROLL REVEAL ANIMATION
+   Modern CSS scroll-driven animation
+   Supported browsers mein sections reveal honge
+   ================================================== */
+
+@supports (animation-timeline: view()) {
+
+    .about-container,
+    .service-card,
+    .portfolio-card,
+    .skill-card,
+    .process-card,
+    .testimonial-card,
+    .contact-container {
+
+        animation: slideFromBottom linear both;
+
+        animation-timeline: view();
+
+        animation-range: entry 0% entry 35%;
+    }
+
+}
+
+
+/* ==================================================
+   17. RESPONSIVE DESIGN - TABLETS
+   ================================================== */
+
+@media screen and (max-width: 1024px) {
+
+    .header {
+        padding: 15px 5%;
+    }
+
+    .nav-list {
+        gap: 15px;
+    }
+
+    .nav-list a {
+        font-size: 12px;
+    }
+
+    .hero-section,
+    .about-section,
+    .services-section,
+    .portfolio-section,
+    .skills-section,
+    .process-section,
+    .testimonials-section,
+    .contact-section {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .services-container,
+    .skills-container,
+    .process-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ==================================================
+   18. RESPONSIVE DESIGN - MOBILE
+   ================================================== */
+
+@media screen and (max-width: 768px) {
+
+    /* Header */
+
+    .header {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px 5%;
+    }
+
+    .logo a {
+        font-size: 24px;
+    }
+
+    .header-button {
+        display: none;
+    }
+
+    .navbar {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .nav-list {
+        justify-content: flex-start;
+        gap: 20px;
+        padding: 8px 0;
+        min-width: max-content;
+    }
+
+    /* Hero */
+
+    .hero-section {
+        min-height: auto;
+        padding: 70px 7%;
+        flex-direction: column;
+        text-align: center;
+        gap: 45px;
+    }
+
+    .hero-title {
+        font-size: 42px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 85%;
+    }
+
+    .hero-image img {
+        height: 400px;
+    }
+
+    /* About */
+
+    .about-container {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .about-image,
+    .about-content {
+        width: 100%;
+    }
+
+    .about-image img {
+        height: 350px;
+    }
+
+    /* Portfolio */
+
+    .portfolio-container {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-image {
+        height: 300px;
+    }
+
+    
+    }
+
+    /* Contact */
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    /* Footer */
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+
+
+
+/* ==================================================
+   19. SMALL MOBILE SCREENS
+   ================================================== */
+
+@media screen and (max-width: 480px) {
+
+    .section-heading h2 {
+        font-size: 32px;
+    }
+
+    .hero-title {
+        font-size: 35px;
+    }
+
+    .hero-subtitle {
+        font-size: 11px;
+    }
+
+    .hero-image img {
+        height: 320px;
+    }
+
+    .services-container,
+    .skills-container,
+    .process-container {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-image {
+        height: 250px;
+    }
+
+    .contact-form {
+        padding: 22px;
+    }
+
+    .btn {
+        padding: 12px 20px;
+    }
+
+}
+
+
+/* ==================================================
+   20. ACCESSIBILITY
+   Reduce animations if user prefers less motion
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* Hero Image Design */
+
+.hero-image {
+    flex: 0.9;
+    max-width: 420px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    isolation: isolate;
+    animation: slideFromRight 1.2s ease both;
+}
+
+/* Burgundy Decorative Background */
+
+.hero-image::before {
+    content: "";
+    position: absolute;
+    width: 75%;
+    height: 85%;
+    right: 0;
+    bottom: 0;
+    background: #721D32;
+    border-radius: 8px 8px 0 0;
+    z-index: -1;
+}
+
+/* Original Profile Image */
+
+.hero-image img {
+    width: 100%;
+    height: 580px;
+    object-fit: contain;
+    object-position: center bottom;
+    border-radius: 0;
+    box-shadow: none;
+    transition: transform 0.5s ease;
+}
+
+/* Image Hover Effect */
+
+.hero-image img:hover {
+    transform: translateY(-8px);
+}
+
+.about-image {
+    overflow: visible;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto !important;
+    max-height: none;
+    object-fit: contain;
+    object-position: center top;
+    display: block;
+}
