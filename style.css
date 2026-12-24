@@ -915,8 +915,6 @@ textarea {
         height: 300px;
     }
 
-    
-    }
 
     /* Contact */
 
@@ -932,7 +930,7 @@ textarea {
         text-align: center;
     }
 
-
+}
 
 
 /* ==================================================
@@ -1052,4 +1050,214 @@ textarea {
     object-fit: contain;
     object-position: center top;
     display: block;
+}
+
+/* ==================================================
+   21. EXTRA RESPONSIVE FIXES
+   ================================================== */
+
+@media screen and (max-width: 1024px) {
+    .hero-section { gap: 35px; }
+    .hero-image { max-width: 380px; }
+    .hero-image img { height: 500px; }
+    .about-container { gap: 40px; }
+    .contact-container { gap: 35px; }
+}
+
+@media screen and (max-width: 768px) {
+    .header { align-items: center; }
+
+    .navbar {
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .navbar::-webkit-scrollbar { display: none; }
+
+    .nav-list {
+        width: max-content;
+        white-space: nowrap;
+    }
+
+    .hero-section,
+    .about-section,
+    .services-section,
+    .portfolio-section,
+    .skills-section,
+    .process-section,
+    .testimonials-section,
+    .contact-section {
+        padding: 65px 6%;
+    }
+
+    .hero-section {
+        min-height: auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 35px;
+    }
+
+    .hero-content { width: 100%; }
+
+    .hero-title {
+        font-size: clamp(34px, 8vw, 42px);
+        overflow-wrap: break-word;
+    }
+
+    .hero-subtitle {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .hero-description { font-size: 15px; }
+
+    .hero-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: min(82%, 360px);
+        max-width: 360px;
+        margin: 0 auto;
+    }
+
+    .hero-image img {
+        width: 100%;
+        height: auto;
+        max-height: 460px;
+        object-fit: contain;
+    }
+
+    .about-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px;
+    }
+
+    .about-image,
+    .about-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .about-image img {
+        width: 100%;
+        height: auto;
+        max-height: none;
+    }
+
+    .services-container,
+    .skills-container,
+    .process-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portfolio-container,
+    .testimonials-container,
+    .contact-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portfolio-image {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .portfolio-image img { height: 100%; }
+
+    .contact-form {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .form-group input,
+    .form-group textarea { min-width: 0; }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 6%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .header { padding: 12px 5%; }
+    .logo a { font-size: 23px; }
+    .nav-list { gap: 17px; }
+    .nav-list a { font-size: 12px; }
+
+    .hero-section,
+    .about-section,
+    .services-section,
+    .portfolio-section,
+    .skills-section,
+    .process-section,
+    .testimonials-section,
+    .contact-section {
+        padding: 52px 5%;
+    }
+
+    .hero-title {
+        font-size: 34px;
+        line-height: 1.2;
+    }
+
+    .hero-image { width: 90%; }
+    .hero-image img { max-height: 380px; }
+
+    .section-heading { margin-bottom: 35px; }
+    .section-heading h2 { font-size: 29px; }
+
+    .section-subtitle {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .services-container,
+    .skills-container,
+    .process-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .service-card,
+    .skill-card,
+    .process-card,
+    .testimonial-card {
+        padding: 25px 20px;
+    }
+
+    .portfolio-info { padding: 20px; }
+    .portfolio-info h3 { font-size: 20px; }
+    .contact-form { padding: 22px 18px; }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    main,
+    section,
+    .about-container,
+    .services-container,
+    .portfolio-container,
+    .skills-container,
+    .process-container,
+    .testimonials-container,
+    .contact-container {
+        min-width: 0;
+    }
 }
