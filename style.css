@@ -1261,3 +1261,38 @@ textarea {
         min-width: 0;
     }
 }
+
+/* Animated Cat Paw Cursor */
+
+.cat-paw-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99999;
+    pointer-events: none;
+    font-size: 27px;
+    line-height: 1;
+    transform: translate(-20%, -20%);
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html.paw-cursor-enabled,
+    html.paw-cursor-enabled * {
+        cursor: none !important;
+    }
+
+    html.paw-cursor-enabled .cat-paw-cursor {
+        display: block;
+    }
+}
+
+.cat-paw-cursor.clicked {
+    animation: pawClick 0.3s ease;
+}
+
+@keyframes pawClick {
+    50% {
+        transform: translate(-20%, -20%) scale(0.65) rotate(-15deg);
+    }
+}
