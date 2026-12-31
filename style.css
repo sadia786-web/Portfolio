@@ -1296,3 +1296,9 @@ textarea {
         transform: translate(-20%, -20%) scale(0.65) rotate(-15deg);
     }
 }
+.logo {
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
